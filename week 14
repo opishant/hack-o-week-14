@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintMaster | Queue Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans text-gray-900">
+
+    <nav class="bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold text-blue-600"><i class="fas fa-print mr-2"></i>PrintMaster Pro</h1>
+        <div class="space-x-4">
+            <span class="text-sm text-gray-500 font-medium">Printer Status: <span class="text-green-500">● Online</span></span>
+            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition">Refresh Queue</button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-gray-500 text-sm">Jobs in Queue</p>
+                <h2 class="text-3xl font-bold">04</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-gray-500 text-sm">Est. Wait Time</p>
+                <h2 class="text-3xl font-bold text-blue-600">12 min</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-gray-500 text-sm">Ink Level</p>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mt-4">
+                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 85%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="font-semibold">Active Print Queue</h3>
+                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-0.5 rounded">AUTO-UPDATE ON</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 text-gray-600 text-sm uppercase">
+                        <tr>
+                            <th class="px-6 py-4 font-semibold">Document Name</th>
+                            <th class="px-6 py-4 font-semibold">User</th>
+                            <th class="px-6 py-4 font-semibold">Pages</th>
+                            <th class="px-6 py-4 font-semibold">Status</th>
+                            <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-6 py-4 font-medium">Q3_Report_Final.pdf</td>
+                            <td class="px-6 py-4">Sarah Jenkins</td>
+                            <td class="px-6 py-4">24</td>
+                            <td class="px-6 py-4">
+                                <span class="flex items-center text-blue-600">
+                                    <svg class="animate-spin h-4 w-4 mr-2" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                                    </svg>
+                                    Printing...
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <button class="text-red-500 hover:text-red-700 text-sm font-medium">Cancel</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-6 py-4 font-medium">Design_Brief_v2.docx</td>
+                            <td class="px-6 py-4">Michael Chen</td>
+                            <td class="px-6 py-4">3</td>
+                            <td class="px-6 py-4">
+                                <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs font-medium">Waiting</span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <button class="text-blue-500 hover:text-blue-700 text-sm font-medium mr-3">Priority</button>
+                                <button class="text-red-500 hover:text-red-700 text-sm font-medium">Remove</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-6 py-4 font-medium">Flight_Ticket_NYC.pdf</td>
+                            <td class="px-6 py-4">Emma Watson</td>
+                            <td class="px-6 py-4">1</td>
+                            <td class="px-6 py-4">
+                                <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs font-medium">Waiting</span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <button class="text-blue-500 hover:text-blue-700 text-sm font-medium mr-3">Priority</button>
+                                <button class="text-red-500 hover:text-red-700 text-sm font-medium">Remove</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <p class="mt-6 text-center text-gray-400 text-sm">
+            IP Address: 192.168.1.105 | Hardware: LaserJet Enterprise M507
+        </p>
+    </main>
+
+</body>
+</html>
